@@ -41,7 +41,7 @@ REMEMBER: when you are patching a float to an input you are not setting the defa
 ```cpp
     osc.out_sine() * 0.25f >> engine.channels[0];
     osc.out_sine() * 0.25f >> engine.channels[1];
-    43.0f >> osc; // now the pitch is 43 ( in_pitch() is the default input, you don't need to call it )
+    43.0f >> osc; // now the pitch is 43 ( in_pitch() is the default input, you don't need to call it everytime )
     60.0f >> osc.in_pitch(); // now the pitch is 60 (C4), the floats are not summed!
 ```
 
