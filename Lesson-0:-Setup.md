@@ -1,8 +1,8 @@
 DISCLAIMER: I'm taking for granted you have a good knowledge of subtractive synthesis concepts and nomenclature, as learning it while writing and compiling code would be difficult. So if things like "ADSR" and "oscillator" doesn't mean anything to you you should start somewhere else, sorry.
 
-Ok, first thing first be shure to understand how [ofSoundStream](http://openframeworks.cc/documentation/sound/ofSoundStream/) works, and also have a working oF example sound/audioOutputExample. 
+Ok, first thing first be shure to understand how [`ofSoundStream`](http://openframeworks.cc/documentation/sound/ofSoundStream/) works, and also have a working oF example sound/audioOutputExample. 
 
-Always remember that the oF audioOut() callback runs in another thread of you app, so sometimes i will talk about what methods are thread-safe and what not in the next lessons.
+Always remember that the oF `audioOut()` callback runs in another thread of you app, so sometimes i will talk about what methods are thread-safe and what not in the next lessons.
 
 The basic building block you need to declare in your `ofApp.h` even for making a simple beeping sound are:
 ```cpp
@@ -15,14 +15,14 @@ The basic building block you need to declare in your `ofApp.h` even for making a
 ```
 ok, `exit()` and `patch()` are not mandatory but they will make our work easier.
 
-and your audioOut methods should look like this:  
+and your `audioOut()` methods should look like this:  
 ```cpp
     void ofApp::audioOut(ofSoundBuffer &outBuffer) {
         engine.processAndCopyInterleaved(outBuffer.getBuffer().data(), outBuffer.getNumChannels(), outBuffer.getNumFrames()); 
     }
 ```
 
-In pdsp we are always connecting objects using the >> operator (also called "patch" operator). A pdsp::Processor will always be the end of the chain, and when its process...() methods are called all the connected objects evaluate each others. The result will be copied to the output buffer and streamed out by your system audio drivers.
+In pdsp we are always connecting objects using the >> operator (also called "patch" operator). A pdsp::Processor will always be the end of the chain, and when its `process...()` methods are called all the connected objects evaluate each others. The result will be copied to the output buffer and streamed out by your system audio drivers.
 
 In your setup method you should set the buffer size and the sample rate and then init pdsp and the soundstream, for example:
 ```cpp
