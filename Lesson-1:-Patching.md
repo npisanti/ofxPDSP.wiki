@@ -59,7 +59,7 @@ You could use also the + operator to patch multiple modules with one >> operatio
 
 Compile and run, the result will be the same.
 
-It isn't thread safe to patch something when the audio callback is running, but it is thread safe to patch floats, so we can add a bit of interaction:
+It isn't thread-safe to patch something when the audio callback is running, but it is thread safe to patch floats, so we can add a bit of interaction:
 ```cpp
 void ofApp::mouseMoved(int x, int y ){
     float pitch = ofMap(x, 0, ofGetWidth(), 48.0f, 72.0f);
