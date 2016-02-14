@@ -1,1 +1,28 @@
-Welcome to the ofxPDSP wiki!
+Ok, first thing first be shure to understand how [ofSoundStream](http://openframeworks.cc/documentation/sound/ofSoundStream/) works, and also test oF example sound/audioOutputExample. 
+
+The basic building block you need to declare in your ofApp.h even for making a simple beeping sound are:
+```cpp
+    void audioOut(ofSoundBuffer &outBuffer); // the oF audio callback  
+    ofSoundStream audioStream;
+    pdsp::Processor pdspEngine;
+```
+
+and your audioOut methods should look like this:  
+```cpp
+    void ofApp::audioOut(ofSoundBuffer &outBuffer) {
+        pdspEngine.processAndCopyInterleaved(outBuffer.getBuffer().data(), outBuffer.getNumChannels(), outBuffer.getNumFrames()); 
+    }
+```
+
+In pdsp we are always connecting objects using the >> operator (also called "patch" operator). A pdsp::Processor will always be the end of the chain, and when its process...() methods are called all the connected objects evaluate each others.
+
+In your setup method you should set the buffer size and the sample rate and then init pdsp and the soundstream, for example:
+```cpp
+    // somewhere at the end of your setup() method
+    int expectedBufferSize = 512; 
+    double sampleRate = 44100.0; 
+    ofxPDSPSetup( expectedBufferSize, sampleRate ); // never forget this
+    audioStream.setDeviceID(0); // set the right id for this, check them with ofSoundStreamListDevices()
+    audioStream.setup(this, 2, 0, static_cast<int>(sampleRate), expectedBufferSize, 3); 
+```
+
