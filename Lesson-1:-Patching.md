@@ -45,3 +45,11 @@ REMEMBER: when you are patching a float to an input you are not setting the defa
     43.0f >> osc.in_pitch(); // now the pitch is 43
     60.0f >> osc.in_pitch(); // now the pitch is 60 (C4), the floats are not summed!
 ```
+
+You could patch multiple signal to an input, and they will be summed. It's time to patch the LFO:
+```cpp
+    osc.out_sine() * 0.25f >> engine.channels[0];
+    osc.out_sine() * 0.25f >> engine.channels[1];
+                         60.0f >> osc.in_pitch(); // now the pitch is 43
+    lfo.out_triangle() * 12.0f >> osc.in_pitch(); // now the pitch is 60 (C4), the floats are not summed!
+```
