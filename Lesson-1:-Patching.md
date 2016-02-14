@@ -8,7 +8,7 @@ For this tutorial we need the basic setup object and also:
 
 We will do our patching in the of `patch()` method.   
 
-You can use the patch operator >> to connect pdsp objects (that we will call "modules"). All the modules have some input and outputs, when you use the >> operator you are connecting one of those outputs to one of those inputs. For example we could write.
+You can use the patch operator >> to connect pdsp objects (that we will call "modules"). All the modules have some input and outputs, when you use the >> operator you are connecting one of those outputs to one of those inputs. For example we could write:
 
 ```cpp
 void ofApp::patch(){
