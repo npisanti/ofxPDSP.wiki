@@ -8,13 +8,13 @@ The basic building block you need to declare in your ofApp.h even for making a s
 ```cpp
     void audioOut(ofSoundBuffer &outBuffer); // the oF audio callback  
     ofSoundStream audioStream;
-    pdsp::Processor pdspEngine;
+    pdsp::Processor engine;
 ```
 
 and your audioOut methods should look like this:  
 ```cpp
     void ofApp::audioOut(ofSoundBuffer &outBuffer) {
-        pdspEngine.processAndCopyInterleaved(outBuffer.getBuffer().data(), outBuffer.getNumChannels(), outBuffer.getNumFrames()); 
+        engine.processAndCopyInterleaved(outBuffer.getBuffer().data(), outBuffer.getNumChannels(), outBuffer.getNumFrames()); 
     }
 ```
 
