@@ -26,3 +26,4 @@ In your setup method you should set the buffer size and the sample rate and then
     audioStream.setup(this, 2, 0, static_cast<int>(sampleRate), expectedBufferSize, 3); 
 ```
 
+Those are the basic things to get your system running, now we can patch something.
