@@ -56,7 +56,11 @@ You could patch multiple signal to an input, and they will be summed. It's time 
 Compile and run, you should hear the sine wave modulated by the LFO.
 
 You could use also the + operator to patch multiple modules with one >> operation, so the following code will produce the same result (remember only that the float has to be the first argument of the sum, because: c++ reasons):
-
+```cpp
+    osc.out_sine() * 0.25f >> engine.channels[0];
+    osc.out_sine() * 0.25f >> engine.channels[1];
+    60.0f + lfo.out_triangle() * 24.0f >> osc.in_pitch(); 
+```
 Compile and run, the result will be the same.
 
 It isn't thread-safe to patch something when the audio callback is running, but it is thread safe to patch floats, so we can add a bit of interaction:
