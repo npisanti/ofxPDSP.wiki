@@ -48,6 +48,6 @@ void ofApp::exit() {
 }
 ```
 
-You can find the code for our init app [here](https://github.com/npisanti/pdsp-lessons/tree/master/init). We will use this code as starting point for many lesson, you need only to change audioStream.setDeviceID(0) and use your system output device id
+You can find the code for our init app [here](https://github.com/npisanti/pdsp-lessons/tree/master/init). We will use this code as starting point for many lesson, you need only to change `audioStream.setDeviceID(0)` and use your system output device id
 
 Now you are read for the [next lesson](https://github.com/npisanti/ofxPDSP/wiki/Lesson-1:-Patching).
