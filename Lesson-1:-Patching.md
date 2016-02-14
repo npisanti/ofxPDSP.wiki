@@ -26,4 +26,4 @@ When you are using the patch operator on the modules you are patching the defaul
     osc.out_sine() * 0.25f >> engine.channels[0];
     osc.out_sine() * 0.25f >> engine.channels[1];
 ```
-Compile and run. You should hear a sine wave with no panning. Now our code is really the same of [example-hello_world](https://github.com/npisanti/ofxPDSP/blob/master/example-hello_world/src/ofApp.cpp)
+Compile and run. You should hear a sine wave with no panning. Now our code is really the same of [example-hello_world](https://github.com/npisanti/ofxPDSP/blob/master/example-hello_world/src/ofApp.cpp).
