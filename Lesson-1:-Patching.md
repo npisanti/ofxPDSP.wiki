@@ -21,7 +21,7 @@ When you are patching something you could use the * operator to scale the signal
 ```
 Compile and run. Now you should ear the same sound but lower in volume and slightly panned to the right.
 
-When you are using the patch operator on the modules you are patching the default outputs / inputs. You could access other inputs and outputs with some in____() and out____() methods.  What ins/outs are available and what are the default is described in the [documentation](http://npisanti.com/ofxPDSP/). For example we could take a look at the [VAOscillator page](http://npisanti.com/ofxPDSP/classpdsp_1_1_v_a_oscillator.html) for knowing what outputs we have. We have outputs for all the four basic waveform, so we could try:
+When you are using the patch operator on the modules you are patching the default outputs / inputs. You could access other inputs and outputs with some in____() and out____() or in("tagname") and out("tagname") methods.  What ins/outs are available and what are the default is described in the [documentation](http://npisanti.com/ofxPDSP/). For example we could take a look at the [VAOscillator page](http://npisanti.com/ofxPDSP/classpdsp_1_1_v_a_oscillator.html) for knowing what outputs we have. We have outputs for all the four basic waveform, so we could try:
 ```cpp
     osc.out_sine() * 0.25f >> engine.channels[0];
     osc.out_sine() * 0.25f >> engine.channels[1];
