@@ -87,3 +87,5 @@ void ofApp::mouseMoved(int x, int y ){
 }
 ```
 Compile and run. Now you can control the pitch and the lfo speed by hovering the mouse in the app window. The change of those patched values is not smoothed out so if you move the mouse fast in the x axis you should ear some "grainy" noise. For a smoother value change you could patch floats to a `pdsp::CRSlew` and then patch this `pdsp::CRSlew` to the desired input (more on this later).
+
+You can find a copy of the code we created [here](https://github.com/npisanti/pdsp-lessons/tree/master/lesson1).
