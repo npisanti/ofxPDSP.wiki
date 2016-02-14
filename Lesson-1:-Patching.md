@@ -37,7 +37,7 @@ We can patch a float number right into osc.in_pitch(). When something is connect
     osc.out_sine() * 0.25f >> engine.channels[1];
     81.0f >> osc.in_pitch();
 ```
-Compile and run. Now the sine frequency should be an octave higher. 
+Compile and run. Now the sine frequency should be an octave higher.   
 REMEMBER: when you are patching a float to an input you are not setting the default value, you are connecting a "number" to the input. You can have only one float number connected to each input so you could think it is the same, but the difference is that when you are patching another module to the input the module signal will override the default input, but it will be summed to connected floats.
 ```cpp
     osc.out_sine() * 0.25f >> engine.channels[0];
