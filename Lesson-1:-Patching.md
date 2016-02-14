@@ -33,7 +33,7 @@ void ofApp::patch(){
     osc.out_sine() * 0.25f >> engine.channels[1];
 }
 ```
-Compile and run. You should hear a sine wave with no panning. Now our code is really the same of [example-hello_world](https://github.com/npisanti/ofxPDSP/blob/master/example-hello_world/src/ofApp.cpp).
+Compile and run. You should hear a sine wave with no panning. Now our code is mostly the same of [example-hello_world](https://github.com/npisanti/ofxPDSP/blob/master/example-hello_world/src/ofApp.cpp).
 
 Looking at the VAOscillator documentation you should have seen that there were many inputs, but we haven't patched anything to them. When an input is not patched it usually takes a default value, for example in our case `in_pitch()` will have the default value of 69, that is A4 = 440hz (so you could use it to tune your instruments). 
 
