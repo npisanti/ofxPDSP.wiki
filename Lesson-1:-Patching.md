@@ -1,7 +1,8 @@
 For this tutorial we need the basic setup object and also:
 ```cpp
     pdsp::VAOscillator osc;
-    pdsp::Amp amp
+    pdsp::LFO lfo;
+    pdsp::Amp amp;
     pdsp::Processor engine; // the name is the same and it is called in audioOut as seen in the setup wiki
 ```
 
@@ -27,3 +28,20 @@ When you are using the patch operator on the modules you are patching the defaul
     osc.out_sine() * 0.25f >> engine.channels[1];
 ```
 Compile and run. You should hear a sine wave with no panning. Now our code is really the same of [example-hello_world](https://github.com/npisanti/ofxPDSP/blob/master/example-hello_world/src/ofApp.cpp).
+
+Looking at the VAOscillator documentation you should have seen that there were many inputs, but we haven't patched anything to them. When an input is not patched it usually takes a default value, for example in our case `in_pitch()` will have the default value of 69, that is A4 = 440hz (so you could use it to tune your instruments). 
+
+We can patch a float number right into osc.in_pitch(). When something is connected to an input the default value will be ignored.
+```cpp
+    osc.out_sine() * 0.25f >> engine.channels[0];
+    osc.out_sine() * 0.25f >> engine.channels[1];
+    81.0f >> osc.in_pitch();
+```
+Compile and run. Now the sine frequency should be an octave higher. 
+REMEMBER: when you are patching a float to an input you are not setting the default value, you are connecting a "number" to the input. You can have only one float number connected to each input so you could think it is the same, but the difference is that when you are patching another module to the input the module signal will override the default input, but it will be summed to connected floats.
+```cpp
+    osc.out_sine() * 0.25f >> engine.channels[0];
+    osc.out_sine() * 0.25f >> engine.channels[1];
+    43.0f >> osc.in_pitch(); // now the pitch is 43
+    60.0f >> osc.in_pitch(); // now the pitch is 60 (C4), the floats are not summed!
+```
