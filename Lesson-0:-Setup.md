@@ -2,6 +2,7 @@ DISCLAIMER: I'm taking for granted you have a good knowledge of subtractive synt
 
 Ok, first thing first be shure to understand how [ofSoundStream](http://openframeworks.cc/documentation/sound/ofSoundStream/) works, and also have a working oF example sound/audioOutputExample. 
 
+Always remember that the oF audioOut() callback runs in another thread of you app, so sometimes i will talk about what methods are thread-safe and what not in the next lessons.
 
 The basic building block you need to declare in your ofApp.h even for making a simple beeping sound are:
 ```cpp
