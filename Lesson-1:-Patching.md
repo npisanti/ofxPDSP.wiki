@@ -50,6 +50,22 @@ You could patch multiple signal to an input, and they will be summed. It's time 
 ```cpp
     osc.out_sine() * 0.25f >> engine.channels[0];
     osc.out_sine() * 0.25f >> engine.channels[1];
-                         60.0f >> osc.in_pitch(); // now the pitch is 43
-    lfo.out_triangle() * 12.0f >> osc.in_pitch(); // now the pitch is 60 (C4), the floats are not summed!
+                         60.0f >> osc.in_pitch(); 
+    lfo.out_triangle() * 24.0f >> osc.in_pitch(); 
 ```
+Compile and run, you should hear the sine wave modulated by the LFO.
+
+You could use also the + operator to patch multiple modules with one >> operation, so the following code will produce the same result (remember only that the float has to be the first argument of the sum, because: c++ reasons):
+
+Compile and run, the result will be the same.
+
+It isn't thread safe to patch something when the audio callback is running, but it is thread safe to patch floats, so we can add a bit of interaction:
+```cpp
+void ofApp::mouseMoved(int x, int y ){
+    float pitch = ofMap(x, 0, ofGetWidth(), 48.0f, 72.0f);
+    float lfoFreq = ofMap(y, 0, ofGetHeight(), 1.5f, 0.25f);
+    pitch >> osc.in_pitch();
+    lfoFreq >> lfo.in_freq();
+}
+```
+Compile and run. Now you can control the pitch and the lfo speed by hovering the mouse in the app window. The change of those patched values is not smoothed out so if you move the mouse fast in the x axis you should ear some "grainy" noise. For a smoother value change you could patch floats to a `pdsp::CRSlew` and then patch this `pdsp::CRSlew` to the desired input (more on this later).
