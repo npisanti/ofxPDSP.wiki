@@ -1,4 +1,7 @@
-Ok, first thing first be shure to understand how [ofSoundStream](http://openframeworks.cc/documentation/sound/ofSoundStream/) works, and also test oF example sound/audioOutputExample. 
+DISCLAIMER: I'm taking for granted you have a good knowledge of subtractive synthesis concepts and nomenclature, as learning them while writing and compiling code would be difficult. So if things like "ADSR" and "oscillator" doesn't mean anything to you you should start somewhere else, sorry.
+
+Ok, first thing first be shure to understand how [ofSoundStream](http://openframeworks.cc/documentation/sound/ofSoundStream/) works, and also have a working oF example sound/audioOutputExample. 
+
 
 The basic building block you need to declare in your ofApp.h even for making a simple beeping sound are:
 ```cpp
@@ -27,3 +30,13 @@ In your setup method you should set the buffer size and the sample rate and then
 ```
 
 Those are the basic things to get your system running, now we can patch something.
+
+PS: It is also a good idea to close the stream before exiting
+
+```cpp
+void ofApp::exit() {
+    // we clean everything before shutting down
+	audioStream.stop();
+	audioStream.close();
+}
+```
