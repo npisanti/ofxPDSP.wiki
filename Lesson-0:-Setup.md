@@ -6,10 +6,14 @@ Always remember that the oF audioOut() callback runs in another thread of you ap
 
 The basic building block you need to declare in your ofApp.h even for making a simple beeping sound are:
 ```cpp
+    void exit();
+    void audioOut(ofSoundBuffer &outBuffer);
+    void patch();
     void audioOut(ofSoundBuffer &outBuffer); // the oF audio callback  
     ofSoundStream audioStream;
     pdsp::Processor engine;
 ```
+ok, `exit()` and `patch()` are not mandatory but they will make our work easier.
 
 and your audioOut methods should look like this:  
 ```cpp
@@ -23,10 +27,12 @@ In pdsp we are always connecting objects using the >> operator (also called "pat
 In your setup method you should set the buffer size and the sample rate and then init pdsp and the soundstream, for example:
 ```cpp
     // somewhere at the end of your setup() method
+    patch();
     int expectedBufferSize = 512; 
     double sampleRate = 44100.0; 
     ofxPDSPSetup( expectedBufferSize, sampleRate ); // never forget this
-    audioStream.setDeviceID(0); // set the right id for this, check them with ofSoundStreamListDevices()
+    ofSoundStreamListDevices(); // lists available devices IDs
+    audioStream.setDeviceID(0); // set the right id for this
     audioStream.setup(this, 2, 0, static_cast<int>(sampleRate), expectedBufferSize, 3); 
 ```
 
@@ -41,5 +47,7 @@ void ofApp::exit() {
 	audioStream.close();
 }
 ```
+
+You can find the code for our init app [here](https://github.com/npisanti/pdsp-lessons/tree/master/init). We will use this code as starting point for many lesson, you need only to change audioStream.setDeviceID(0) and use your system output device id
 
 Now you are read for the [next lesson](https://github.com/npisanti/ofxPDSP/wiki/Lesson-1:-Patching).
