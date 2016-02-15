@@ -65,4 +65,4 @@ void ofApp::mousePressed(int x, int y, int button){
 ```
 now compile and run. Now clicking lower in the window will produce sounds with lower amplitude (and darker window flashes).
 
- 
+As usual you can find this lesson code in [the lesson repo](https://github.com/npisanti/pdsp-lessons/tree/master/lesson2).
