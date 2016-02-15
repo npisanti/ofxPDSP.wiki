@@ -11,7 +11,7 @@ now in the `ofApp.cpp` code:
 ```cpp
 void ofApp::patch(){
    0.0f >> amp.in_mod();
-   noise >> amp  >> engine.channels[0];
+   noise >> amp >> engine.channels[0];
             amp >> engine.channels[1];
 }
 
@@ -31,7 +31,7 @@ void ofApp::patch(){
     gate.out_trig() >> ampEnv.set(0.0f, 50.0f, 1.0f, 700.0f);
                        ampEnv * 0.5f >> amp.in_mod();
                                noise >> amp >> engine.channels[0];
-                                        amp >> engine.channels[1;
+                                        amp >> engine.channels[1];
 }
 
 void ofApp::mousePressed(int x, int y, int button){
