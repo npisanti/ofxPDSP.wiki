@@ -17,9 +17,9 @@ ok, `exit()` and `patch()` are not mandatory but they will make our work easier.
 
 and your `audioOut()` methods should look like this:  
 ```cpp
-    void ofApp::audioOut(ofSoundBuffer &outBuffer) {
-        engine.processAndCopyInterleaved(outBuffer.getBuffer().data(), outBuffer.getNumChannels(), outBuffer.getNumFrames()); 
-    }
+void ofApp::audioOut(ofSoundBuffer &outBuffer) {
+    engine.processAndCopyInterleaved(outBuffer.getBuffer().data(), outBuffer.getNumChannels(), outBuffer.getNumFrames()); 
+}
 ```
 
 In pdsp we are always connecting objects using the >> operator (also called "patch" operator). A pdsp::Processor will always be the end of the chain, and when its `process...()` methods are called all the connected objects evaluate each others. The result will be copied to the output buffer and streamed out by your system audio drivers.
