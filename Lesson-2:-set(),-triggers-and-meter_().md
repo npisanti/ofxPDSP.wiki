@@ -8,7 +8,24 @@ In this lesson we will learn about more basic functions. Copy again the [init](h
     pdsp::Processor engine; 
 ```
 now in the `ofApp.cpp` code:
+```cpp
+void ofApp::patch(){
+   0.0f >> amp.in_mod();
+   noise >> amp  >> engine.channels[0];
+            amp >> engine.channels[1];
+}
 
+void ofApp::mousePressed(int x, int y, int button){
+    0.25f >> amp.in_mod();
+}
+
+void ofApp::mouseReleased(int x, int y, int button){
+    0.0f >> amp.in_mod();
+}
+```
+Compile and run.  Now if you click on the app window you should hear a some noise, and silence again when you release the mouse. `pdsp::Amp`, in our case `amp` has two input: `in_mod()` and `in_signal()`. `in_signal()` is the default input. The signal input is multiplied for the mod input. You can learn more on why the inputs are different in the [documentation](http://npisanti.com/ofxPDSP/classpdsp_1_1_amp.html). 
+
+Anyway a 0/1 control for the amp volume is not the best, we could use the help of an envelope. Change the app code:
 ```cpp
 void ofApp::patch(){
     gate.out_trig() >> ampEnv.set(0.0f, 50.0f, 1.0f, 700.0f);
@@ -25,8 +42,7 @@ void ofApp::mouseReleased(int x, int y, int button){
     gate.off();
 }
 ```
-Compile and run. Now if you click on the app window you should hear a burst of noise, when you release the mouse the noise fade outs to zero in precisely 700ms. Now i will explain what the modules do:
-`pdsp::Amp`, in our case `amp` has two input: `in_mod()` and `in_signal()`(the default in). The signal is multiplied for the mod input. You can learn more on why the inputs are different in the [documentation](http://npisanti.com/ofxPDSP/classpdsp_1_1_amp.html). In our case into the `in_mod()` we have connected a `pdsp::ADSR`. `pdsp::ADSR` is an Attack-Decay-Sustain-Release envelope, and it needs an out_trig() patched to its in_trig() (that is also the default input). `pdsp::TriggerControl` is an object with an out_trig() that can be controlled with thread-safe functions (the ones we have put into the mouse oF functions).  
+Compile and run. Now if you click on the app window you should hear a burst of noise, when you release the mouse the noise fade outs to zero in precisely 700ms. `pdsp::ADSR` is an Attack-Decay-Sustain-Release envelope, and it needs an out_trig() patched to its in_trig() (that is also the default input). `pdsp::TriggerControl` is an object with an out_trig() that can be controlled with thread-safe functions (the ones we have put into the mouse oF functions).
 
 Sometimes in pdsp there are some outputs that should be connected only to output with the same name. If you're not planning on making your own oscillator modules you will mostly just remember about `out_trig()` and `in_trig()`. If an input requires an output with a matching name it is specified in the documentation.
 
