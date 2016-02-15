@@ -4,7 +4,7 @@ In this lesson we will learn about more basic functions. Copy again the [init](h
     pdsp::PRNoiseGen noise;
     pdsp::Amp amp;
     pdsp::TriggerControl gate;
-    pdsp::ADSR ampEnv;
+    pdsp::ADSR env;
     pdsp::Processor engine; 
 ```
 now in the `ofApp.cpp` code:
@@ -28,10 +28,10 @@ Compile and run.  Now if you click on the app window you should hear a some nois
 Anyway a 0/1 control for the amp volume is not the best, we could use the help of an envelope. Change the app code:
 ```cpp
 void ofApp::patch(){
-    gate.out_trig() >> ampEnv.set(0.0f, 70.0f, 0.3f, 700.0f);
-                       ampEnv * 0.5f >> amp.in_mod();
-                               noise >> amp >> engine.channels[0];
-                                        amp >> engine.channels[1];
+    gate.out_trig() >> env.set(0.0f, 70.0f, 0.3f, 700.0f);
+                       env * 0.5f >> amp.in_mod();
+                            noise >> amp >> engine.channels[0];
+                                     amp >> engine.channels[1];
 }
 
 void ofApp::mousePressed(int x, int y, int button){
@@ -46,12 +46,12 @@ Compile and run. Now if you click on the app window you should hear a snappy bur
 
 Sometimes in pdsp there are some outputs that should be connected only to output with the same name. If you're not planning on making your own oscillator modules you will mostly just remember about `out_trig()` and `in_trig()`. If an input requires an output with a matching name it is specified in the documentation.
 
-Also we have used the `set()` method of `pdsp::ADSR`. Set methods let you choose some default values for a module, and sometimes also some extra variables, and return the module ready to be patched so you can use a `set()` function with a module in a chain. Remember that patching something to an input, even a float number, will disable those default values. In our case we are setting `ampEnv`'s `in_attack()`, `in_decay()`, `in_sustain()`, `in_release()` default values, but `gate.out_trig()` is being patched to `in_trig()` (the default input for ampEnv).
+Also we have used the `set()` method of `pdsp::ADSR`. Set methods let you choose some default values for a module, and sometimes also some extra variables, and return the module ready to be patched so you can use a `set()` function with a module in a chain. Remember that patching something to an input, even a float number, will disable those default values. In our case we are setting `env`'s `in_attack()`, `in_decay()`, `in_sustain()`, `in_release()` default values, but `gate.out_trig()` is being patched to `in_trig()` (the default input for env).
 
 Some modules have also some `meter_____()` functions. Those functions returns a value that usually it's updated once for every `process()` call and they are a thread-safe way of monitoring modules values. For example `pdsp::ADSR` has a `meter_output()` function that gives a value in the 0.0f-1.0f range. Add this to our code:
 ```cpp
 void ofApp::draw(){
-    ofBackground( ampEnv.meter_output() * 255 );
+    ofBackground( env.meter_output() * 255 );
 }
 ```
 now compile and run. When you click you should see a white flash, and the grey background will fade to black when you release the mouse button.
