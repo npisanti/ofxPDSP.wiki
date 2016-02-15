@@ -55,3 +55,14 @@ void ofApp::draw(){
 }
 ```
 now compile and run. When you click you should see a white flash, and the grey background will fade to black when you release the mouse button.
+
+Last thing: some modules are sensible to the input values you give as trigger. Usually you should use values in the 0.0f > x >= 1.0f range. Lower values will scale the envelope output, so try to change the code like this:
+```cpp
+void ofApp::mousePressed(int x, int y, int button){
+    float trig = ofMap(y, 0, ofGetHeight(), 1.0f, 0.0f);
+    gate.trigger(trig);
+}
+```
+now compile and run. Now clicking lower in the window will produce sounds with lower amplitude (and darker window flashes).
+
+ 
