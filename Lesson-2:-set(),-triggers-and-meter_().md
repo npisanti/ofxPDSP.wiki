@@ -14,7 +14,7 @@ now in the `ofApp.cpp` code:
 
 ```cpp
 void ofApp::patch(){
-    gate.out_trig() >> ampEnv.set(0.0f, 50.0f, 1.0f, 800.0f);
+    gate.out_trig() >> ampEnv.set(0.0f, 50.0f, 1.0f, 700.0f);
                        ampEnv * 0.5f >> amp.in_mod();
                                noise >> amp >> engine.channels[0];
                                         amp >> engine.channels[1;
@@ -28,3 +28,5 @@ void ofApp::mouseReleased(int x, int y, int button){
     gate.off();
 }
 ```
+Compile and run. Now if you click on the app window you should hear a burst of noise, when you release the mouse the noise fade outs to zero in precisely 700ms. Now i will explain what the modules do:
+`pdsp::Amp`, in our case `amp` has two input: `in_mod()` and `in_signal()`. The signal is multiplied for the mod input. You can learn more on why the inputs are different in the [documentation](http://npisanti.com/ofxPDSP/classpdsp_1_1_amp.html). In our case into the `in_mod()` we have connected a `pdsp::ADSR`. `pdsp::ADSR` is and Attack-Decay-Sustain-Envelope, and it needs an out_trig() patched to its in_trig() (that is also the default input). `pdsp::TriggerControl` is an object with an out_trig() that can be controlled with thread-safe functions (the ones we have put into the mouse oF functions).
