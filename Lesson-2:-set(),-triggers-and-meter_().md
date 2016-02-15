@@ -10,3 +10,21 @@ In this lesson we will learn about more basic functions. Copy again the [init](h
     pdsp::PitchToFreq p2f;
     pdsp::Processor engine; 
 ```
+now in the `ofApp.cpp` code:
+
+```cpp
+void ofApp::patch(){
+    gate.out_trig() >> ampEnv.set(0.0f, 50.0f, 1.0f, 800.0f);
+                       ampEnv * 0.5f >> amp.in_mod();
+                               noise >> amp >> engine.channels[0];
+                                        amp >> engine.channels[1;
+}
+
+void ofApp::mousePressed(int x, int y, int button){
+    gate.trigger(1.0f);
+}
+
+void ofApp::mouseReleased(int x, int y, int button){
+    gate.off();
+}
+```
