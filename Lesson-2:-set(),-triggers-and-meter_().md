@@ -10,7 +10,7 @@ In this lesson we will learn about more basic functions. Copy again the [init](h
 now in the `ofApp.cpp` code:
 ```cpp
 void ofApp::patch(){
-   0.0f >> amp.in_mod();
+   0.0f  >> amp.in_mod();
    noise >> amp >> engine.channels[0];
             amp >> engine.channels[1];
 }
