@@ -1,4 +1,4 @@
-For this tutorial we need the basic setup object and also:
+As like many other lessons from now, we will start from the [init](https://github.com/npisanti/pdsp-lessons/tree/master/init) app code. For this tutorial we need the basic setup object and also:
 ```cpp
     // pdsp modules
     pdsp::VAOscillator osc;
