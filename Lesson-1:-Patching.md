@@ -5,6 +5,7 @@ As like many other lessons from now, we will start from the [init](https://githu
     pdsp::LFO lfo;
     pdsp::Processor engine; // the name is the same and it is called in audioOut as seen in the setup wiki
 ```
+add them at the end of `ofApp.h`.
 
 We will do our patching in the of `patch()` method.   
 
