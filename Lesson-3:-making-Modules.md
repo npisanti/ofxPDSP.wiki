@@ -40,8 +40,8 @@ void ofApp::patch(){
 }
 
 void ofApp::mouseMoved(int x, int y ){
-    float gain = ofMap(y. 0.0f, ofGetHeight(), 1.0f, 0.0f );
-    float p = ofMap(c. 0.0f, ofGetWidth(), 36.f, 72.f ); //three octave
+    float gain = ofMap(y, 0.0f, ofGetHeight(), 1.0f, 0.0f );
+    float p = ofMap(x, 0.0f, ofGetWidth(), 36.f, 72.f ); //three octave
     gain >> theremin.in("amp");
     p >> theremin.in("pitch");
 }
