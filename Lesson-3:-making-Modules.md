@@ -74,7 +74,7 @@ private:
     pdsp::CRSlew pitchSlew;
 };
 ```
-You don't need to modify the other files. Compile and run. Now you can try again and everything will be nicely smoothen out.
+You don't need to modify the other files. Notice we have substituted our `pdsp::CRSlew` in the `addUnitInput()` calls and patched them to the amp mod and pitch inputs. Compile and run. Now you can try again and everything will be nicely smoothen out.
 
 Notice that we patched our module using a string passed to the in() method. Basically it's what happens inside all the in____() and out____() methods, they're just more useful if your IDE has autocompletion. We can add them to our class too:
 ```cpp
