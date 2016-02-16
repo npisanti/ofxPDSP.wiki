@@ -46,3 +46,30 @@ void ofApp::mouseMoved(int x, int y ){
     p >> theremin.in("pitch");
 }
 ```
+Now compile and run. By hovering your mouse on the window you should be able to control both the synth amp and pitch. But there is still the problem of some audible zipper noise caused by the control being updated in steps. We can use [`pdsp::CRSlew`](http://npisanti.com/ofxPDSP/classpdsp_1_1_c_r_slew.html) to smoothen signals, so modify `theremin.h`:
+```cpp
+#pragma once
+#include "ofxPDSP.h"
+
+class Theremin : public pdsp::Patchable{ 
+public:
+    Theremin() {
+        //add inputs / outputs with this methods 
+        addUnitInput("amp", ampSlew); // arguments are tag and the Unit in/out to link to that tag
+        addUnitInput("pitch", pitchSlew);
+        addUnitOutput("signal", amp ); 
+        
+        //patching
+        pitchSlew.set(250.0f) >> osc.in_pitch(); // 250 millisecond slew
+        ampSlew.set(100.0f)  >> amp.in_mod(); // 100 millisecond slew
+        osc >> amp;
+    }
+    
+private:
+    pdsp::Amp amp;
+    pdsp::FMOperator osc;
+    pdsp::CRSlew ampSlew;
+    pdsp::CRSlew pitchSlew;
+};
+```
+You don't need to modify the other files. Compile and run
