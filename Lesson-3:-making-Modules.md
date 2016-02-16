@@ -1,5 +1,5 @@
 In this lesson we will learn about making new modules out of basic elements. Copy again the [init](https://github.com/npisanti/pdsp-lessons/tree/master/init) app code and be ready to modify it. 
-Also add a theremin.h file to you /src folder. We will write everything in the .h code (really bad coding practice, but we are just sketching).
+Also add a theremin.h file to you /src folder. We will write our new class in the .h code (really bad coding practice, but we are just sketching).
 In theremin.h 
 ```cpp
 class Theremin : public pdsp::Patchable{ 
