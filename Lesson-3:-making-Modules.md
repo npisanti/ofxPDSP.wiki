@@ -112,3 +112,5 @@ private:
     pdsp::CRSlew pitchSlew;
 };
 ```
+
+You can find also this lesson finished code in the [lessons repo](https://github.com/npisanti/pdsp-lessons/tree/master/lesson3).
