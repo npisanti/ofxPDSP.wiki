@@ -8,7 +8,7 @@ In theremin.h
 class Theremin : public pdsp::Patchable{ 
 public:
     Theremin() {
-        //add inputs / outputs with this methods 
+        //add inputs / outputs with these methods 
         addUnitInput("amp", amp.in_mod()); // arguments are tag and the Unit in/out to link to that tag
         addUnitInput("pitch", osc.in_pitch());
         addUnitOutput("signal", amp ); 
