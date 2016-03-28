@@ -9,9 +9,9 @@ class Theremin : public pdsp::Patchable{
 public:
     Theremin() {
         //add inputs / outputs with these methods 
-        addUnitInput("amp", amp.in_mod()); // arguments are tag and the Unit in/out to link to that tag
-        addUnitInput("pitch", osc.in_pitch());
-        addUnitOutput("signal", amp ); 
+        addModuleInput("amp", amp.in_mod()); // arguments are tag and the Unit in/out to link to that tag
+        addModuleInput("pitch", osc.in_pitch());
+        addModuleOutput("signal", amp ); 
         //patching
         osc >> amp;
     }
@@ -57,9 +57,9 @@ class Theremin : public pdsp::Patchable{
 public:
     Theremin() {
         //add inputs / outputs with this methods 
-        addUnitInput("amp", ampSlew); // arguments are tag and the Unit in/out to link to that tag
-        addUnitInput("pitch", pitchSlew);
-        addUnitOutput("signal", amp ); 
+        addModuleInput("amp", ampSlew); // arguments are tag and the Unit in/out to link to that tag
+        addModuleInput("pitch", pitchSlew);
+        addModuleOutput("signal", amp ); 
         
         //patching
         pitchSlew.set(250.0f) >> osc.in_pitch(); // 250 millisecond slew
@@ -85,9 +85,9 @@ class Theremin : public pdsp::Patchable{
 public:
     Theremin() {
         //add inputs / outputs with this methods 
-        addUnitInput("amp", ampSlew); // arguments are tag and the Unit in/out to link to that tag
-        addUnitInput("pitch", pitchSlew);
-        addUnitOutput("signal", amp ); 
+        addModuleInput("amp", ampSlew); // arguments are tag and the Unit in/out to link to that tag
+        addModuleInput("pitch", pitchSlew);
+        addModuleOutput("signal", amp ); 
         
         //patching
         pitchSlew.set(250.0f) >> osc.in_pitch(); // 250 millisecond slew
@@ -126,9 +126,9 @@ public:
 
     void patch(){
         //add inputs / outputs with this methods 
-        addUnitInput("amp", ampSlew); // arguments are tag and the Unit in/out to link to that tag
-        addUnitInput("pitch", pitchSlew);
-        addUnitOutput("signal", amp ); 
+        addModuleInput("amp", ampSlew); // arguments are tag and the Unit in/out to link to that tag
+        addModuleInput("pitch", pitchSlew);
+        addModuleOutput("signal", amp ); 
         
         //patching
         pitchSlew.set(250.0f) >> osc.in_pitch(); // 250 millisecond slew
