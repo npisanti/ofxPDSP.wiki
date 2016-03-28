@@ -113,4 +113,44 @@ private:
 };
 ```
 
+Now this module will work perfectly fine until you use some kind of data structure of Theremin, like a vector<Theremin> for having multiple voices. Then the compiler will spit out lot of errors, as some of the classes we are using cannot create default copy constructors, so we have to refactor our code like this:
+
+```cpp
+#pragma once
+#include "ofxPDSP.h"
+
+class Theremin : public pdsp::Patchable{ 
+public:
+    Theremin() { patch(); }
+    Theremin(const Theremin & other) { patch(); cout<<"warning! copy constructing module is bad!!!\n"; } 
+
+    void patch(){
+        //add inputs / outputs with this methods 
+        addUnitInput("amp", ampSlew); // arguments are tag and the Unit in/out to link to that tag
+        addUnitInput("pitch", pitchSlew);
+        addUnitOutput("signal", amp ); 
+        
+        //patching
+        pitchSlew.set(250.0f) >> osc.in_pitch(); // 250 millisecond slew
+        ampSlew.set(100.0f)  >> amp.in_mod(); // 100 millisecond slew
+        osc >> amp;
+    }
+    
+    pdsp::Patchable& in_amp(){
+        return in("amp");
+    }
+    pdsp::Patchable& in_pitch(){
+        return in("pitch");
+    }
+    pdsp::Patchable& out_signal(){
+        return out("signal");
+    }
+    
+private:
+    pdsp::Amp amp;
+    pdsp::FMOperator osc;
+    pdsp::CRSlew ampSlew;
+    pdsp::CRSlew pitchSlew;
+};
+```
 You can find also this lesson finished code in the [lessons repo](https://github.com/npisanti/pdsp-lessons/tree/master/lesson3).
