@@ -20,7 +20,7 @@ private:
     pdsp::FMOperator osc;
 };
 ```
-`pdsp::Patchable` is the base class you have to extend for creating new modules. Our `amp` and `osc` objects are private, but using the methods `addUnitInput(const char *tag, Patchable &unit)` we are making some of those objects inputs/outputs available for patching outside the class using the `in("tag")` and `out("tag") `methods. When you are adding an input you can set its tag name as first argument and you can select the input/output to assign as second argument ( if you are not selecting an in/out defaults are used). The first input added will become the default input, and the first output added will become the default output.
+`pdsp::Patchable` is the base class you have to extend for creating new modules. Our `amp` and `osc` objects are private, but using the methods `addModuleInput(const char *tag, Patchable &unit)` and `addModuleOutput(const char *tag, Patchable &unit)` we are making some of those objects inputs/outputs available for patching outside the class using the `in("tag")` and `out("tag") `methods. When you are adding an input you can set its tag name as first argument and you can select the input/output to assign as second argument ( if you are not selecting an in/out defaults are used). The first input added will become the default input, and the first output added will become the default output.
 
 So in our `ofApp.h`, on the top add
 ```cpp
