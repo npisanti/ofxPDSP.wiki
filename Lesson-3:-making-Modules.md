@@ -35,13 +35,13 @@ and on the bottom:
 in `ofApp.cpp`
 ```cpp
 void ofApp::patch(){
-    theremin * 0.5f >> engine.channels[0]; // the amp output is default in Theremin
-    theremin * 0.5f >> engine.channels[1];
+    theremin * 0.5f >> engine.audio_out(0); // the amp output is default in Theremin
+    theremin * 0.5f >> engine.audio_out(1);
 }
 
 void ofApp::mouseMoved(int x, int y ){
     float gain = ofMap(y, 0.0f, ofGetHeight(), 1.0f, 0.0f );
-    float p = ofMap(x, 0.0f, ofGetWidth(), 36.f, 72.f ); //three octave
+    float p = ofMap(x, 0.0f, ofGetWidth(), 48.f, 84.f ); //three octave
     gain >> theremin.in("amp");
     p >> theremin.in("pitch");
 }
@@ -122,7 +122,7 @@ Now this module will work perfectly fine until you use some kind of data structu
 class Theremin : public pdsp::Patchable{ 
 public:
     Theremin() { patch(); }
-    Theremin(const Theremin & other) { patch(); cout<<"warning! copy constructing module is bad!!!\n"; } 
+    Theremin(const Theremin & other) { patch(); cout<<"warning! copy constructing modules is bad!!!\n"; } 
 
     void patch(){
         //add inputs / outputs with this methods 

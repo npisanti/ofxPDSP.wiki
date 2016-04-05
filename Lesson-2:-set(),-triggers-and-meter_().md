@@ -1,18 +1,19 @@
 In this lesson we will learn about more basic functions. Copy again the [init](https://github.com/npisanti/pdsp-lessons/tree/master/init) app code and be ready to modify it. First we need to declare some modules we will use:
 ```cpp
     // pdsp modules
+    ofxPDSPEngine engine; 
+
     pdsp::PRNoiseGen noise;
     pdsp::Amp amp;
     pdsp::TriggerControl gate;
     pdsp::ADSR env;
-    pdsp::Processor engine; 
 ```
 now in the `ofApp.cpp` code:
 ```cpp
 void ofApp::patch(){
    0.0f  >> amp.in_mod();
-   noise >> amp >> engine.channels[0];
-            amp >> engine.channels[1];
+   noise >> amp >> engine.audio_out(0);
+            amp >> engine.audio_out(1);
 }
 
 void ofApp::mousePressed(int x, int y, int button){
@@ -23,15 +24,15 @@ void ofApp::mouseReleased(int x, int y, int button){
     0.0f >> amp.in_mod();
 }
 ```
-Compile and run.  Now if you click on the app window you should hear a some noise, and silence again when you release the mouse. `pdsp::Amp`, in our case `amp` has two input: `in_mod()` and `in_signal()`. `in_signal()` is the default input. The signal input is multiplied for the mod input. You can learn more on why the inputs are different in the [documentation](http://npisanti.com/ofxPDSP/classpdsp_1_1_amp.html). 
+Compile and run.  Now if you click on the app window you should hear a some noise, and silence again when you release the mouse. `pdsp::Amp`, in our case `amp` has two input: `in_mod()` and `in_signal()`. `in_signal()` is the default input. The signal input is multiplied for the mod input. You can learn more on why 'pdsp::Amp' inputs have different functions in the [documentation](http://npisanti.com/ofxPDSP/classpdsp_1_1_amp.html). 
 
 Anyway a 0/1 control for the amp volume is not the best, we could use the help of an envelope. Change the app code:
 ```cpp
 void ofApp::patch(){
     gate.out_trig() >> env.set(0.0f, 70.0f, 0.3f, 700.0f);
                        env * 0.5f >> amp.in_mod();
-                            noise >> amp >> engine.channels[0];
-                                     amp >> engine.channels[1];
+                            noise >> amp >> engine.audio_out(0);
+                                     amp >> engine.audio_out(1);
 }
 
 void ofApp::mousePressed(int x, int y, int button){
