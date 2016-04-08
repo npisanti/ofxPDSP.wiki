@@ -107,4 +107,8 @@ Now, there is also another way of setting a sequence, using `begin()`, `message(
     sequence.end();
 ```
 
-Compile and run. This will generate a chromaticically rising sequence.
+Compile and run. This will generate a chromatically rising sequence.
+
+Ok up to now things haven't been very interesting, but imagine programming sequence that can change every time they are started, calculating their patterns having access to their own variables... that's what the assignable 'code' member of pdsp::Sequence is for:
+
+--------------------WORK IN PROGRESS------------------------------------------
