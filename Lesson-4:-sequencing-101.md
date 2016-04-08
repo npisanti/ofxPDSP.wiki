@@ -89,3 +89,22 @@ void ofApp::patch(){
     // also: a tracker style formatting is useful
 }
 ```
+Compile and run. Our beep just become (a little!) less boring...
+
+Now, there is also another way of setting a sequence, using `begin()`, `message()` and `end()`. Modify again after `// SEQUENCE CODING`
+```cpp
+    // SEQUENCE CODING
+    sequence.setDivision(16.0);
+    sequence.setLength(1.0);
+    sequence.begin();
+        float pitch = 72.0f;
+        for( double step=0.0; step<=5.0; step+=1.0 ){
+            sequence.message(step,     1.0f,   0); // gate on
+            sequence.message(step,     pitch,  1); // pitch
+            sequence.message(step+0.8, 0.0f,   0); // gate off
+            pitch+=1.0f;
+        }
+    sequence.end();
+```
+
+Compile and run. This will generate a chromaticically rising sequence.
