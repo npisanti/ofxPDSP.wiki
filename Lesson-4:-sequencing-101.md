@@ -21,7 +21,7 @@ void ofApp::patch(){
     engine.score.sections[0].launchCell(0); // cells are stopped by default, start the first cell of sections[0]
 
     // we patch our section to our synth
-    engine.score.sections[0].out_trig(0) >> adsr; // first output is patched to envelope
+    engine.score.sections[0].out_trig() >> adsr;
 
     // our synth is a simple sine wave
     adsr.set(0.0f, 50.0f, 1.0f, 50.0f) >> amp.in_mod(); 
@@ -39,23 +39,53 @@ Also each sections has a table with pointers to our `pdsp::ScoreCell` object wit
 
 Compile and run, you should hear our sequentially triggered beeps.
 
+Now, if you give negative number in the sequence those numbers will be ignored, they won't generate any output. Change the parte after `// SEQUENCE CODING` :
+
+```cpp
+    // SEQUENCE CODING
+    float o = -1.0f;
+    sequence.set( {  1.0f,  o ,  o ,  o ,  0.0f,  o , 0.3f, 0.0f, 0.3f, 0.0f }, 16.0, 1.0); 
+```
+
+Compile and run. You should ear a longer beep and two shorter ones.
+
+Well, we are just controlling the gate, but each sections have multiple output. We can patch them to more synth paramenters:
 ```cpp
 void ofApp::patch(){
+    
     engine.score.setTempo(108.0);
     
     engine.score.sections.resize(1); // by default we have 0 sections, we need 1
-    engine.score.sections[0].setCell(0, &sequence, pdsp::Behavior::Self); 
-    engine.score.sections[0].launchCell(0);
-    
+
+    engine.score.sections[0].setCell(0, &sequence, pdsp::Behavior::Loop); 
+    // arguments are: index, pointer to pdsp::ScoreCell or pdsp::Sequence, pointer to pdsp::CellChange
+
+    engine.score.sections[0].launchCell(0); // cells are stopped by default, start the first cell of sections[0]
+
     // we patch our section to our synth
     // in out_trig() or out_value() you pass the output number (or 0 if you don't give an argument)
     // you can't use both out_trig() and out_value() for the same output number
-    engine.score.sections[0].out_trig(0) >> ahr; // first output is patched to envelope
-    engine.score.sections[0].out_value(1) >> sine.in_pitch(); // second is patched to pitch
+    engine.score.sections[0].out_trig(0) >> adsr; // first output is patched to envelope
+    engine.score.sections[0].out_value(1) >> sine.in_pitch(); // second output is patched to pitch
 
-    ahr.set(0.0f, 50.0f, 50.0f) >> amp.in_mod(); 
+    // our synth is a simple sine wave
+    adsr.set(0.0f, 50.0f, 1.0f, 50.0f) >> amp.in_mod(); 
     sine >> amp * 0.5f >> engine.audio_out(0);
             amp * 0.5f >> engine.audio_out(1);
-
+   
+    // SEQUENCE CODING
+    float o = -1.0f;
+    sequence.set( { 1.0f,  72.0f,
+                    0.0f,  o,
+                    1.0f,  o,
+                    0.0f,  o,
+                    1.0f,  83.0f,
+                    o   ,  o,   
+                    o   ,  84.0f,
+                    0.0f,  o   
+                    }, 16.0, 1.0, 2 ); // we add the last argument to set the outputs number
+    // for each step we take as many values as the sequence output number
+    // so we need twice the values in our case
+    // also: a tracker style formatting is useful
 }
 ```
