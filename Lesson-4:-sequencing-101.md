@@ -31,6 +31,7 @@ void ofApp::patch(){
     // SEQUENCE CODING
     sequence.set( {  1.0f, 0.0f, 0.5f, 0.0f, 0.3f, 0.0f, 0.2f, 0.0f }, 16.0, 1.0);    
     // arguments are: an inline array of values, the time division (16.0 = 1/16t), the sequence length
+    // FINISHED SEQUENCE CODING
 }
 ```
 Now i will explain what it's happening here. Inside our `engine` we have a `score` member. `score` is the object we use for updating the global playhead and for sequencing. Inside score there is a vector member called `sections`. Think of those sections as tracks of your arrangment, or different sections of an orchestral score. Each section has one ore more outputs you can patch to your modules. 
@@ -45,6 +46,7 @@ Now, if you give negative number in the sequence those numbers will be ignored, 
     // SEQUENCE CODING
     float o = -1.0f;
     sequence.set( {  1.0f,  o ,  o ,  o ,  0.0f,  o , 0.3f, 0.0f, 0.3f, 0.0f }, 16.0, 1.0); 
+    // FINISHED SEQUENCE CODING
 ```
 
 Compile and run. You should ear a longer beep and two shorter ones.
@@ -84,6 +86,7 @@ void ofApp::patch(){
     // for each step we take as many values as the sequence output number
     // so we need twice the values in our case
     // also: a tracker style formatting is useful
+    // FINISHED SEQUENCE CODING
 }
 ```
 Compile and run. Our beep just become (a little!) less boring...
@@ -102,6 +105,7 @@ Now, there is also another way of setting a sequence, using `begin()`, `message(
             pitch+=1.0f;
         }
     sequence.end();
+    // FINISHED SEQUENCE CODING
 ```
 
 Compile and run. This will generate a chromatically rising sequence.
