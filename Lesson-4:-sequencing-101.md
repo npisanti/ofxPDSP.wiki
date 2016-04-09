@@ -136,6 +136,25 @@ Ok up to now things haven't been very interesting, but imagine programming seque
 
 Compile and run. Now you can ear that the first four steps will be always the same, but all the other step will be totally random. The sequence `code` function is called in the audio thread, so make it as fast as possible, avoid allocating and freeing memory or using slow resources (if you need some heavy lifting do it elsewere, like in the setup() or in another running thread). Also take attention to the random functions used. As this code won't run in the oF main thread you shouldn't use `ofRandom()`, as `ofRandom()` isn't thread safe. There are some [random functions](http://npisanti.com/ofxPDSP/classofx_p_d_s_p_functions.html) in pdsp you can use instead, there also aren't thread-safe but as long you are using `ofRandom()` in the main thread and those in the sequences code you are fine. 
 
-Also remember that the `code` function is executed just before the sequence starts, so it can (and probably will) erase all the changes you have made calling `set()`
+Also remember that the `code` function is executed just before the sequence starts, so it can (and probably will) erase all the changes you have made calling `set()`.
 
-You can also extend the `pdps::Sequence` class when you need 
+You can also extend the `pdps::Sequence` class when you need, the easiest way is something like this:
+```cpp
+struct MySequence : public pdsp::Sequence{
+    
+    int myVar1;
+    float myVar2;
+
+    MySequence(){
+        myVar1 = 0;
+        myVar2 = 42.0f;
+        
+        code = [&] () noexcept {
+            // do all your calculations
+            // and then set the sequence here
+        }
+    }
+}
+```
+
+you can see a more convoluted example in the included [example-scoring](http://insertlinkhere.com) 
