@@ -57,7 +57,7 @@ void ofApp::patch(){
     
     engine.score.sections.resize(1); 
     engine.score.sections[0].setCell(0, &sequence, pdsp::Behavior::Loop); 
-    engine.score.sections[0].launchCell(0); // cells are stopped by default, start the first cell of sections[0]
+    engine.score.sections[0].launchCell(0); 
 
     // we patch our section to our synth
     // in out_trig() or out_value() you pass the output number (or 0 if you don't give an argument)
