@@ -138,4 +138,4 @@ Compile and run. Now you can ear that the first four steps will be always the sa
 
 Also remember that the `code` function is executed just before the sequence starts, so it can (and probably will) erase all the changes you have made calling `set()`
 
-You can also extend the pdps::Sequence class when you need 
+You can also extend the `pdps::Sequence` class when you need 
