@@ -16,7 +16,7 @@ void ofApp::patch(){
     engine.score.sections.resize(1); // by default we have 0 sections, we need 1
 
     engine.score.sections[0].setCell(0, &sequence, pdsp::Behavior::Loop); 
-    // arguments are: index, pointer to pdsp::ScoreCell or pdsp::Sequence, pointer to pdsp::CellChange
+    // arguments are: index, pointer to pdsp::Sequence, pointer to pdsp::CellChange
 
     engine.score.sections[0].launchCell(0); // cells are stopped by default, start the first cell of sections[0]
 
@@ -34,12 +34,12 @@ void ofApp::patch(){
 }
 ```
 Now i will explain what it's happening here. Inside our `engine` we have a `score` member. `score` is the object we use for updating the global playhead and for sequencing. Inside score there is a vector member called `sections`. Think of those sections as tracks of your arrangment, or different sections of an orchestral score. Each section has one ore more outputs you can patch to your modules. 
-Also each sections has a table with pointers to our `pdsp::ScoreCell` object with each index.  
-`pdsp::ScoreCell` is a class that rapresent the message we are scoring. We will use `pdsp::Sequence`, that is a subclass of `pdsp::CellChange` easier to work with. We are setting `sequence` giving it a list of values that will be sent to the connected envelope sequentially at the given clock division (in our case 8.0 = 1/16th). After the sequence length is expired another ScoreCell/Sequence is triggered (in our case the sequence retrigger itself as we have set pdsp::Behavior::Loop for that section index). The positive values are opening the envelope gate, the 0.0f value are closing it, so even if we have set our time to 16.0 we will hear an 8th division.
+Also each sections has a table with pointers to our `pdsp::Sequence` object with each index.  
+`pdsp::Sequence` is a class that rapresent a block of messages we are scoring. We are setting `sequence` giving it a list of values that will be sent to the connected envelope sequentially at the given clock division (in our case 8.0 = 1/16th). After the sequence length is expired another Sequence is triggered (in our case the sequence retrigger itself as we have set pdsp::Behavior::Loop for that section index). The positive values are opening the envelope gate, the 0.0f value are closing it, so even if we have set our time to 16.0 we will hear an 8th division.
 
 Compile and run, you should hear our sequentially triggered beeps.
 
-Now, if you give negative number in the sequence those numbers will be ignored, they won't generate any output. Change the parte after `// SEQUENCE CODING` :
+Now, if you give negative number in the sequence those numbers will be ignored, they won't generate any output. Change the part after `// SEQUENCE CODING` :
 
 ```cpp
     // SEQUENCE CODING
@@ -55,11 +55,8 @@ void ofApp::patch(){
     
     engine.score.setTempo(108.0);
     
-    engine.score.sections.resize(1); // by default we have 0 sections, we need 1
-
+    engine.score.sections.resize(1); 
     engine.score.sections[0].setCell(0, &sequence, pdsp::Behavior::Loop); 
-    // arguments are: index, pointer to pdsp::ScoreCell or pdsp::Sequence, pointer to pdsp::CellChange
-
     engine.score.sections[0].launchCell(0); // cells are stopped by default, start the first cell of sections[0]
 
     // we patch our section to our synth
