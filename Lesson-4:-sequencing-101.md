@@ -16,7 +16,7 @@ void ofApp::patch(){
     engine.score.sections.resize(1); // by default we have 0 sections, we need 1
 
     engine.score.sections[0].setCell(0, &sequence, pdsp::Behavior::Loop); 
-    // arguments are: index, pointer to pdsp::Sequence, pointer to pdsp::CellChange
+    // arguments are: index, pointer to pdsp::Sequence, pointer to pdsp::SeqChange
 
     engine.score.sections[0].launchCell(0); // cells are stopped by default, start the first cell of sections[0]
 
