@@ -61,8 +61,10 @@ Compile and run. You should ear a longer beep and two shorter ones.
 
 Well, we are just controlling the gate, but each sections have multiple output. We can patch them to more synth paramenters:
 ```cpp
-void ofApp::patch(){
-    
+void ofApp::setup(){
+    ofSetWindowShape(640, 360);
+
+    //--------PATCHING-------
     engine.score.setTempo(108.0);
     
     engine.score.sections.resize(1); 
@@ -87,6 +89,12 @@ void ofApp::patch(){
                     {72.0f,  o,    o,    o,    83.0f,  o,  84.0f,  o   }}, // out 1 = pitch
                      16.0, 1.0 ); // 1/16th division, 1 bar length
     // FINISHED SEQUENCE CODING
+
+
+    //------------SETUPS AND START AUDIO-------------
+    engine.listDevices();
+    engine.setDeviceID(0); // REMEMBER TO SET THIS AT THE RIGHT INDEX!!!!
+    engine.setup( 44100, 512, 3); 
 }
 ```
 Compile and run. Our beep just become (a little!) less boring...
