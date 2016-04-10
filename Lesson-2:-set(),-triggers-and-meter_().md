@@ -10,10 +10,18 @@ In this lesson we will learn about more basic functions. Copy again the [init](h
 ```
 now in the `ofApp.cpp` code:
 ```cpp
-void ofApp::patch(){
+void ofApp::setup(){
+    ofSetWindowShape(640, 360); // we don't need fancy graphics at the moment
+
+    //--------PATCHING-------
    0.0f  >> amp.in_mod();
    noise >> amp >> engine.audio_out(0);
             amp >> engine.audio_out(1);
+
+    //------------SETUPS AND START AUDIO-------------
+    engine.listDevices();
+    engine.setDeviceID(0); // REMEMBER TO SET THIS AT THE RIGHT INDEX!!!!
+    engine.setup( 44100, 512, 3); 
 }
 
 void ofApp::mousePressed(int x, int y, int button){
@@ -28,11 +36,19 @@ Compile and run.  Now if you click on the app window you should hear a some nois
 
 Anyway a 0/1 control for the amp volume is not the best, we could use the help of an envelope. Change the app code:
 ```cpp
-void ofApp::patch(){
+void ofApp::setup(){
+    ofSetWindowShape(640, 360); // we don't need fancy graphics at the moment
+
+    //--------PATCHING-------
     gate.out_trig() >> env.set(0.0f, 70.0f, 0.3f, 700.0f);
                        env * 0.5f >> amp.in_mod();
                             noise >> amp >> engine.audio_out(0);
                                      amp >> engine.audio_out(1);
+
+    //------------SETUPS AND START AUDIO-------------
+    engine.listDevices();
+    engine.setDeviceID(0); // REMEMBER TO SET THIS AT THE RIGHT INDEX!!!!
+    engine.setup( 44100, 512, 3); 
 }
 
 void ofApp::mousePressed(int x, int y, int button){
