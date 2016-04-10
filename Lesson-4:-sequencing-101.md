@@ -90,7 +90,7 @@ Now, there is also another way of setting a sequence, using `begin()`, `message(
     sequence.setLength(1.0);
     sequence.begin();
         float pitch = 72.0f;
-        for( double step=0.0; step<=5.0; step+=1.0 ){
+        for( double step=0.0; step<=5.1; step+=1.0 ){
             sequence.message(step,     1.0f,   0); // gate on
             sequence.message(step,     pitch,  1); // pitch
             sequence.message(step+0.8, 0.0f,   0); // gate off
