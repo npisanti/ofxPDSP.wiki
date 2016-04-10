@@ -10,7 +10,10 @@ In this lesson we will learn about more sequencing with ofxPDSP. Copy again the 
 ```
 now in the `ofApp.cpp` code:
 ```cpp
-void ofApp::patch(){
+void ofApp::setup(){
+    ofSetWindowShape(640, 360); 
+
+    //--------PATCHING-------
     engine.score.setTempo(108.0);
     
     engine.score.sections.resize(1); // by default we have 0 sections, we need 1
@@ -32,6 +35,11 @@ void ofApp::patch(){
     sequence.set( {  1.0f, 0.0f, 0.5f, 0.0f, 0.3f, 0.0f, 0.2f, 0.0f }, 16.0, 1.0);    
     // arguments are: an inline array of values, the time division (16.0 = 1/16t), the sequence length
     // FINISHED SEQUENCE CODING
+
+    //------------SETUPS AND START AUDIO-------------
+    engine.listDevices();
+    engine.setDeviceID(0); // REMEMBER TO SET THIS AT THE RIGHT INDEX!!!!
+    engine.setup( 44100, 512, 3); 
 }
 ```
 Now i will explain what it's happening here. Inside our `engine` we have a `score` member. `score` is the object we use for updating the global playhead and for sequencing. Inside score there is a vector member called `sections`. Think of those sections as tracks of your arrangment, or different sections of an orchestral score. Each section has one ore more outputs you can patch to your modules. 
