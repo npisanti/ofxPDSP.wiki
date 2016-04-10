@@ -164,5 +164,6 @@ struct MySequence : public pdsp::Sequence{
     }
 }
 ```
+Now: you can use as many sequence and sections you want and also code your functions for making them automatically switch at the right time. You can learn it by yourself by checking the (scoring1)[https://github.com/npisanti/ofxPDSP/tree/master/example-scoring1/src] and (scoring2)[https://github.com/npisanti/ofxPDSP/tree/master/example-scoring2/src] examples. 
 
 you can see a more convoluted example in the included [example-scoring](http://insertlinkhere.com) 
