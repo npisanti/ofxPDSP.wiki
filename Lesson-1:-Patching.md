@@ -15,7 +15,7 @@ Now modify your`ofApp.h` and add those lines:
 
 In pdsp we are always connecting objects using the >> operator (also called "patch" operator). A ofxPDSPEngine will always be the end of the chain, it will start and stop the input and output audio streams and it will fill the audio buffers.
 
-In your setup method you should set the right device ID for the ofxPDSPEngine and then start it with the right sample rate and buffer size.
+In your setup method you should set the right device ID for the ofxPDSPEngine and then start it with the right sample rate and buffer size. Device IDs will be listed in the console when you start your app, so if you ear no sound check out all the available devices and set the right one (also be shure it is not muted by your system).
 ```cpp
 void ofApp::setup(){
     
