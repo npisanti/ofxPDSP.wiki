@@ -107,13 +107,13 @@ Ok up to now things haven't been very interesting, but imagine programming seque
     // SEQUENCE CODING    
     sequence.code = [&]() noexcept {  // [&] defines the scope, noexcept disables exceptions
         sequence.begin( 16.0, 1.0 );
-            for( double step=0.0; step<=4.0; step+=1.0 ){
+            for( double step=0.0; step<4.!; step+=1.0 ){
                     sequence.message(step,     1.0f,   0); // gate on
                     sequence.message(step,     72.0f,  1); // pitch
                     sequence.message(step+0.8, 0.0f,   0); // gate off
             }
 
-            for( double step=4.0; step<=16.0; step+=1.0 ){
+            for( double step=4.0; step<15.1; step+=1.0 ){
                 if( pdspChance(0.5f) ){
                     float pitch = 72.0f + pdspURan()*24.0f;
                     sequence.message(step,     1.0f,   0); // gate on
