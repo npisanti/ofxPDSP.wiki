@@ -74,18 +74,10 @@ void ofApp::patch(){
    
     // SEQUENCE CODING
     float o = -1.0f;
-    sequence.set( { 1.0f,  72.0f,
-                    0.0f,  o,
-                    1.0f,  o,
-                    0.0f,  o,
-                    1.0f,  83.0f,
-                    o   ,  o,   
-                    o   ,  84.0f,
-                    0.0f,  o   
-                    }, 16.0, 1.0, 2 ); // we add the last argument to set the outputs number
-    // for each step we take as many values as the sequence output number
-    // so we need twice the values in our case
-    // also: a tracker style formatting is useful
+    // we use a multidimensional array when we need more than one output
+    sequence.set( { {1.0f,  0.0f, 1.0f, 0.0f,  1.0f,   o,   o,    0.0f },  // out 0 = gate
+                    {72.0f,  o,    o,    o,    83.0f,  o,  84.0f,  o   }}, // out 1 = pitch
+                     16.0, 1.0 ); // 1/16th division, 1 bar length
     // FINISHED SEQUENCE CODING
 }
 ```
