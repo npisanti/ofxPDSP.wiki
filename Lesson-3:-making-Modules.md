@@ -34,9 +34,17 @@ and on the bottom:
 ```
 in `ofApp.cpp`
 ```cpp
-void ofApp::patch(){
+void ofApp::setup(){
+    ofSetWindowShape(640, 360); // we don't need fancy graphics at the moment
+
+    //--------PATCHING-------
     theremin * 0.5f >> engine.audio_out(0); // the amp output is default in Theremin
     theremin * 0.5f >> engine.audio_out(1);
+
+    //------------SETUPS AND START AUDIO-------------
+    engine.listDevices();
+    engine.setDeviceID(0); // REMEMBER TO SET THIS AT THE RIGHT INDEX!!!!
+    engine.setup( 44100, 512, 3); 
 }
 
 void ofApp::mouseMoved(int x, int y ){
