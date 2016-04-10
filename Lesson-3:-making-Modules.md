@@ -35,7 +35,7 @@ and on the bottom:
 in `ofApp.cpp`
 ```cpp
 void ofApp::setup(){
-    ofSetWindowShape(640, 360); // we don't need fancy graphics at the moment
+    ofSetWindowShape(640, 360);
 
     //--------PATCHING-------
     theremin * 0.5f >> engine.audio_out(0); // the amp output is default in Theremin
