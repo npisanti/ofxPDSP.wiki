@@ -164,6 +164,13 @@ struct MySequence : public pdsp::Sequence{
     }
 }
 ```
+
+Also: you can assign an already existing function to our code using the `std::bind` function
+```cpp
+    // for example in our ofApp::setup() function we can write
+    sequence.code = bind(ofApp::yourFunction, this);
+```
+
 Now: you can use as many sequence and sections you want and also code your functions for making them automatically switch at the right time. You can learn it by yourself by checking the [scoring1](https://github.com/npisanti/ofxPDSP/tree/master/example-scoring1/src) and [scoring2](https://github.com/npisanti/ofxPDSP/tree/master/example-scoring2/src) examples. 
 
 As usual you can find the code of this tutorial in the [lessons repo](https://github.com/npisanti/pdsp-lessons/tree/master/lesson4).
