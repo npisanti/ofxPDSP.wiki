@@ -165,7 +165,7 @@ struct MySequence : public pdsp::Sequence{
 }
 ```
 
-Also: you can assign an already existing function to our code using the `std::bind` function
+Also: you can assign an already existing function to `code` using the `std::bind` function
 ```cpp
     // for example in our ofApp::setup() function we can write
     sequence.code = bind(ofApp::yourFunction, this);
