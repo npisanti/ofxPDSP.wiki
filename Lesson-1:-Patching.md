@@ -169,4 +169,4 @@ Compile and run. Now you can control the pitch and the lfo speed by hovering the
 
 You can find a copy of the code we created [here](https://github.com/npisanti/pdsp-lessons/tree/master/lesson1).
 
-* patching floats to an input it is not an atomic operation, but usually you don't patch floats in the audio thread so there will be no other code to cause race conditions. Patching Units and module to an input while the audio thread is running instead is always a bad idea. Also in some cases patching float is always thread safe: for example patching floats to a pdsp::ValueNode or patching floats to a pdsp::CRSlew.
+'*' patching floats to an input it is not an atomic operation, but usually you don't patch floats in the audio thread so there will be no other code to cause race conditions. Patching Units and module to an input while the audio thread is running instead is always a bad idea. Also in some cases patching float is always thread safe: for example patching floats to a pdsp::ValueNode or patching floats to a pdsp::CRSlew.
